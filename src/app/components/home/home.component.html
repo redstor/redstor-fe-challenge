@@ -1,27 +1,68 @@
 <!-- toDo Could you optimise this piece of code? -->
-<mat-toolbar>
-  <span>Redstor FE Challenger</span>
-</mat-toolbar>
+<header>
+  <div class="hero">
+    <h1 class="tw-text-center mt-4">Welcome to Our Photography Collections</h1>
+    <p class="tw-m-0 tw-text-center tw-text-gray-500">Discover stunning photo collections captured by talented photographers from around the world. Explore diverse styles, places, and moments.</p>
+  </div>
+</header>
+
 
 <!-- toDo Could you optimise this piece of code? -->
-<div class="breadcrumbs">
-  <a class="active"><span>Collections</span></a>
-</div>
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    <li class="breadcrumb-item">
+      <a href="/" class="active" aria-current="page">Collections</a>
+    </li>
+  </ol>
+</nav>
 
 <div class="layout-container">
   <!-- toDo Could you optimise this piece of code? -->
   <mat-progress-bar *ngIf="isLoading"></mat-progress-bar>
 
-  <div class="gallery">
-    <!-- toDo Is there another way to rewrite this with new Angular 17 features? -->
+<!--  <div class="row">-->
+<!--    &lt;!&ndash; toDo Is there another way to rewrite this with new Angular 17 features? &ndash;&gt;-->
+<!--    <ng-container *ngFor="let collection of collections">-->
+<!--      &lt;!&ndash; toDO Could you improve the styling to be responsive? &ndash;&gt;-->
+<!--      <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 col-xs-12">-->
+<!--        <div class="image-card card">-->
+<!--          <div class="header">-->
+<!--          <div class="pick-quality">HD</div>-->
+<!--            <mat-card class="image-card card" [routerLink]="'/collection/' + collection?.id">-->
+<!--              <img mat-card-image [src]="collection.cover_photo.urls.small" [alt]="collection.cover_photo.description" />-->
+<!--              <mat-card-content>-->
+<!--                <p class="title">{{ collection.title }}</p>-->
+<!--              </mat-card-content>-->
+<!--            </mat-card>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </ng-container>-->
+<!--  </div>-->
+  <div class="row tw-pl-24 mt-4 gap-3" id="filterable-cards">
     <ng-container *ngFor="let collection of collections">
-      <!-- toDO Could you improve the styling to be responsive? -->
-      <mat-card class="gallery-item thumbnails" [routerLink]="'/collection/' + collection.id">
-        <img mat-card-image [src]="collection.cover_photo.urls.small" [alt]="collection.cover_photo.description" />
-        <mat-card-content>
-          <p class="title">{{ collection.title }}</p>
-        </mat-card-content>
-      </mat-card>
+      <div class="col-xl-2 col-lg-4 col-md-4 col-sm-6 col-xs-12">
+        <div class="image-card card">
+          <div class="header">
+            <div class="pick-quality">HD</div>
+            <mat-card class="image-card card" [routerLink]="'/collection/' + collection?.id">
+              <img mat-card-image [src]="collection.cover_photo.urls.small" [alt]="collection.cover_photo.description" />
+              <mat-card-content>
+                <p class="title">{{ collection.title }}</p>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        </div>
+      </div>
     </ng-container>
   </div>
+
+  <div class="col-xl-12 col-lg-12 d-flex justify-content-center">
+    <mat-paginator [length]="pageSize" 
+    [showFirstLastButtons]="true"
+    (page)="showMoreCard($event)"
+    [pageSize]="collections.length" ></mat-paginator>
+  </div>
+
+
 </div>

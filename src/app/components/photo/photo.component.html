@@ -13,6 +13,7 @@
 </div>
 
 <div class="layout-container">
+
   <!-- toDo Could you optimise this piece of code? -->
   <mat-progress-bar *ngIf="isLoading$ | async"></mat-progress-bar>
 
@@ -34,7 +35,9 @@
         <div>
           <div>
             <!-- toDO Is there another way to do this operation? -->
-            <p>{{ photo.description?.charAt(0)?.toUpperCase() }}{{ photo.description?.slice(1) }}</p>
+            <!-- <p>{{ photo.description?.charAt(0)?.toUpperCase() }}{{ photo.description?.slice(1) }}</p> -->
+            <p>{{ (photo.description || '').charAt(0).toUpperCase() }}{{ (photo.description || '').slice(1) }}</p>
+
           </div>
           <div fxLayout="row" fxLayoutGap="12px" fxLayoutAlign="end">
             <p fxLayoutAlign="center">
@@ -50,4 +53,51 @@
       <img mat-card-image [src]="photo.urls.full" [alt]="photo.alt_description" />
     </mat-card>
   </div>
+
+
+  <div *ngIf="photo$ | async as photo" >
+    <div class="blog-card spring-fever"  
+    (click)="showLightbox(photo)"
+    [ngStyle]="{'background-image': 'url(' + photo?.urls?.full + ')'}">
+      <div class="title-content">
+        <h3><a href="#">{{photo?.alt_description}}</a></h3>
+        <div class="intro"> <a href="#">{{photo?.user?.name}}</a> </div>
+      </div>
+      <div class="card-info">
+        <span class="intro">Taken With : <span>{{photo?.exif?.name}}</span></span>
+        <a href="#">See More Related<span></span></a>
+        
+      </div>
+      <div class="utility-info">
+        <ul class="utility-list">
+          <li><span class="material-icons text-danger inline">favorite</span><a class="tw-ml-1" href="#">{{photo?.likes}}</a></li>
+          <li><span class="material-icons">visibility</span><a href="#" class="tw-ml-1">{{photo.views}}</a></li>
+          <li><span class="material-icons">calendar_today</span>
+            <span class="tw-ml-1">
+              {{photo.created_at | date: 'dd MMM yyyy'}}
+            </span>  
+          </li>
+          <br>
+          <ng-container class="mt-2" *ngFor="let tags of photo?.tags">
+            <li><span class="material-icons">label</span>
+              <a class="tw-font-thin tw-ml-1" href="#">{{tags.title}}</a>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+      <div class="gradient-overlay"></div>
+      <div class="color-overlay"></div>
+    </div><!-- /.blog-card -->
+
+    <ngx-gallery 
+    (change)="onImageChange($event)" 
+  (previewOpen)="onPreviewOpen()" 
+  (previewClose)="onPreviewClose()"
+    [options]="galleryOptions" [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
+
+    
+  </div>
+
+  
+  
 </div>

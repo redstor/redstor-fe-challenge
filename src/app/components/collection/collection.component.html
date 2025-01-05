@@ -1,31 +1,63 @@
-<!-- toDo Could you optimise this piece of code? -->
-<mat-toolbar>
-  <span>Redstor FE Challenger</span>
-</mat-toolbar>
-
-<!-- toDo Could you optimise this piece of code? -->
+<!-- Breadcrumbs Section -->
 <div class="breadcrumbs">
   <a routerLink="/"><span>Collections</span></a>
-  <span>></span>
-  <a class="active"><span>Collection</span></a>
+  <span> &gt; </span>
+  <span>Collection</span>
 </div>
 
+<!-- Main Content Section -->
 <div class="layout-container">
-  <!-- toDo Could you optimise this piece of code? -->
+  <!-- Loading Progress Bar -->
   <mat-progress-bar *ngIf="isLoading$ | async"></mat-progress-bar>
 
-  <div class="gallery">
-    <!-- toDO Could you improve the styling to be responsive? -->
-    <ng-container *ngFor="let photo of photos$ | async">
-      <mat-card class="gallery-item thumbnails" (click)="handleGotoPhoto(photo)">
-        <img mat-card-image [src]="photo.urls.small" [alt]="photo.alt_description" />
-        <mat-card-content fxLayout="row" fxLayoutAlign="end" fxLayoutGap="12px">
-          <p>
-            <mat-icon inline>favorite</mat-icon>
-            {{ photo.likes }} likes
-          </p>
-        </mat-card-content>
-      </mat-card>
-    </ng-container>
+  <!-- Gallery Section -->
+  <div class="gallery container">
+    <div class="row">
+      <!-- Gallery Item Loop -->
+      <ng-container *ngFor="let photo of photos$ | async">
+        <div class="col-12 col-xs-12 col-sm-12 col-md-4 col-lg-3 mb-4 mt-5">
+          <!-- Main Card -->
+          <div class="card shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <!-- Card Header with User Info -->
+            <div class="card-header d-flex align-items-center">
+              <div class="img_pod">
+                <img src="{{photo?.user?.profile_image?.large}}" alt="user avatar" class="img-fluid rounded-circle" style="width: 50px; height: 50px; object-fit: cover;">
+              </div>
+              <div class="ms-3 tw-pl-3">
+                <p class="mb-0 fw-bold tw-text-gray-500">{{ photo?.user?.name }}</p>
+                <span class="tw-text-gray-500">&#64;{{ photo?.user?.username }}</span>
+                <div class="d-flex align-items-center" *ngIf="photo?.user?.location">
+                  <mat-icon class="text-info" inline>location_on</mat-icon>
+                  <span class="ms-2">{{ getCleanLocation(photo?.user?.location) }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo Image -->
+            <img mat-card-image [src]="photo.urls.small" [alt]="photo.alt_description" class="card-img-top rounded" />
+
+            <!-- Card Body with Likes and View More -->
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-center">
+                  <mat-icon class="text-danger" inline>favorite</mat-icon>
+                  <span class="ms-2">{{ photo.likes }} Likes</span>
+                </div>
+                <button class="btn btn-link text-muted" (click)="handleGotoPhoto(photo)">
+                  View Image
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Footer with Views -->
+            <div class="card-footer">
+              <small class="text-muted">{{ photo?.views }} Views</small>
+
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
   </div>
+
 </div>

@@ -11,6 +11,10 @@ import { CollectionsEffects, metaReducers, reducers } from './store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 
 import { environment } from '@environments/environment';
+import { HomeComponent } from '@app/components';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NavBarComponent } from '@app/layouts/nav-bar/nav-bar.component';
+import { CollectionPhotosEffects } from './store/collections-list';
 
 @NgModule({
   declarations: [AppComponent],
@@ -21,9 +25,11 @@ import { environment } from '@environments/environment';
 
     // Store
     // toDo Is there a way to load the store just for the module or component in use?
-    StoreModule.forRoot(reducers, { metaReducers }),
-    EffectsModule.forRoot([CollectionsEffects]),
-    StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: environment.production })
+    StoreModule.forRoot(reducers,),
+    EffectsModule.forRoot(CollectionsEffects, CollectionPhotosEffects),
+    StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: environment.production }),
+    NgbModule,
+    NavBarComponent
   ],
   providers: [],
   bootstrap: [AppComponent]

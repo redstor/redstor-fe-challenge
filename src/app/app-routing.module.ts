@@ -1,12 +1,28 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent, CollectionComponent, PhotoComponent } from './components';
+import { HomeComponent, CollectionComponent, PhotoComponent, HomeModule } from './components';
 
 // toDo How could we improve this routing?
 const routes: Routes = [
-  { path: '', component: HomeComponent },
-  { path: 'collection/:collectionId', component: CollectionComponent },
-  { path: 'collection/:collectionId/photo/:photoId', component: PhotoComponent }
+  // Lazy load Modules
+  {
+    path: '',
+    loadChildren: () => import('../app/components/home/home.module').then(m => m.HomeModule)
+  },
+  {
+    path: 'collection/:collectionId',
+    loadChildren: () => import('./components/collection/collection.module').then(m => m.CollectionModule)
+  },
+  {
+    path: 'collection/:collectionId/photo/:photoId',
+    loadChildren: () => import('./components/photo/photo.module').then(m => m.PhotoModule)
+  },
+
+  {
+    path: '**',
+    redirectTo: '', // Incase off fallout ...
+    pathMatch: 'full'
+  }
 ];
 
 @NgModule({
@@ -14,3 +30,6 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class AppRoutingModule {}
+
+
+

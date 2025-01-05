@@ -1,0 +1,94 @@
+.blog_post {
+  background: #fff;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 1px 1px 2rem rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+
+.container_copy {
+  padding: 6rem 4rem 5rem 4rem;
+}
+
+.img_pod {
+  height: 80px;
+  width: 80px;
+  z-index: 10;
+  border-radius: 100%;
+  position: absolute;
+  left: -10%;
+  top: -6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+h3 {
+  margin: 0 0 0.5rem 0;
+  color: #999;
+  font-size: 1.25rem;
+}
+
+h1 {
+  margin: 0 0 1rem 0;
+  font-size: 2.5rem;
+  letter-spacing: 0.5px;
+  color: #333;
+}
+
+p {
+  margin: 0 0 4.5rem 0;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  color: #333;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+.card-header p, .card-header span, .card-footer small {
+  font-size: 14px;
+  color: #495057;
+}
+
+.card-body span {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+
+
+.btn-link:hover {
+  color: #ff5722;
+  text-decoration: underline;
+  transition: color 0.3s;
+}
+
+.mat-icon {
+  transition: transform 0.3s;
+}
+
+.mat-icon:hover {
+  transform: scale(1.2);
+}
+
+.card {
+  background-color: #f8f9fa;
+  border: none;
+}
+
+.card-header, .card-footer {
+  background-color: #ffffff;
+}
+
+
+

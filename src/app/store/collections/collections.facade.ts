@@ -10,7 +10,7 @@ export class CollectionsFacade {
 
   readonly collections$: Signal<ICollection[]> = this.store.selectSignal(CollectionsSelectors.selectCollections);
 
-  loadCollections() {
-    this.store.dispatch(CollectionsActions.loadCollections());
+  loadCollections(page?: number, pageIndex?: number) {
+    this.store.dispatch(CollectionsActions.loadCollections({page, pageIndex}));
   }
 }

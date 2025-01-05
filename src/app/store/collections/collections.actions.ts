@@ -1,10 +1,22 @@
 import { ICollection } from '@app/interfaces';
-import { createAction } from '@ngrx/store';
+import { createAction, props } from '@ngrx/store';
 
 export namespace CollectionsActions {
-  export const loadCollections = createAction('[Collections] Load Collections');
-  export const loadCollectionsSuccess = createAction('[Collections] Load Collections success', (collections: ICollection[]) => ({
-    collections
+  export const loadCollections = createAction(
+    '[Collections] Load Collections',
+    props<{ page?: number; pageIndex?: number }>()
+  );
+
+  // export const loadCollectionsSuccess = createAction('[Collections] Load Collections success', (collections: ICollection[]) => ({
+  //   collections
+  // }));
+  export const loadCollectionsFailure = createAction('[Collections] Load Collections failure',
+    (error: any) =>({
+    error
   }));
-  export const loadCollectionsFailure = createAction('[Collections] Load Collections failure');
+
+  export const loadCollectionsSuccess = createAction(
+    '[Collections] Load Collections Success',
+    props<{ collections: ICollection[]; totalPages: any }>()
+  );
 }
