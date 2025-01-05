@@ -1,0 +1,16 @@
+{
+  "header": {
+    "title": "Siyakwamukela Kwiqoqo Lezithombe Zethu",
+    "subtitle": "Thola amaqoqo ezithombe ezinhle aqoshwe ngabaqophi abanamakhono avela kuwo wonke umhlaba. Hlola izitayela ezihlukene, izindawo, nezikhathi."
+  },
+  "breadcrumb": {
+    "collections": "Amaqoqo"
+  },
+  "pagination": {
+    "first": "Okokuqala",
+    "last": "Okokugcina"
+  },
+  "collection": {
+    "title": "{{ title }}"
+  }
+}

@@ -14,13 +14,14 @@ import { CollectionsActions, CollectionsSelectors } from '@app/store';
 import { forkJoin, Subject, takeUntil } from 'rxjs';
 import selectCollections = CollectionsSelectors.selectCollections;
 import selectTotalPages = CollectionsSelectors.selectTotalPages
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
  // changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, RouterModule, MatCard, MatProgressBar, MatCardContent, MatCardImage, MatPaginatorModule]
+  imports: [CommonModule, RouterModule, MatCard, MatProgressBar, MatCardContent, MatCardImage, MatPaginatorModule, TranslatePipe]
 })
 export class HomeComponent implements OnInit, OnDestroy {
 
@@ -37,7 +38,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   pageCounter = 1;
 
 
-  constructor(private store: Store<any>, private cdRef: ChangeDetectorRef, private collectionFacade: CollectionsFacade) {
+  constructor(private store: Store<any>, private cdRef: ChangeDetectorRef,
+              private translate: TranslateService,
+              private collectionFacade: CollectionsFacade) {
+    this.translate.setDefaultLang('en');
    this.store.dispatch(CollectionsActions.loadCollections({}));
    //this.collectionFacade.loadCollections(1,1)
 
@@ -76,12 +80,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     .select(selectCollections)
     .pipe(takeUntil(this.destroy$))
     .subscribe((collections) => {
-      console.log(collections)
       this.collections = collections || [];
 
       //Using the pageSize as lengthOfCollection cause the api is returning TotalOf = 1498 but only allows only 10 items to be showing or streamed
       //this.pageSize = collections?.length
-      
+
       this.isLoading = false;
       //this.pageSize = collections.
      // this.cdRef.detectChanges()
@@ -89,8 +92,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
 
   this.store.select(selectTotalPages).subscribe((totalPages)=>{
-    console.log(totalPages)
-    
+
+
     this.pageSize =  totalPages
   })
   }
@@ -116,4 +119,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.isLoading = true;
       this.collectionFacade.loadCollections($event.pageIndex + 1, this.pageSize)
     }
+
+  switchLang(lang: any) {
+    this.translate.use(lang?.value);
+  }
 }

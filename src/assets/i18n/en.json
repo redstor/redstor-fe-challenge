@@ -1,0 +1,16 @@
+{
+  "header": {
+    "title": "Welcome to Our Photography Collections",
+    "subtitle": "Discover stunning photo collections captured by talented photographers from around the world. Explore diverse styles, places, and moments."
+  },
+  "breadcrumb": {
+    "collections": "Collections"
+  },
+  "pagination": {
+    "first": "First",
+    "last": "Last"
+  },
+  "collection": {
+    "title": "{{ title }}"
+  }
+}

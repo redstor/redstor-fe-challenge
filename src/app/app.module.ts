@@ -15,6 +15,14 @@ import { HomeComponent } from '@app/components';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NavBarComponent } from '@app/layouts/nav-bar/nav-bar.component';
 import { CollectionPhotosEffects } from './store/collections-list';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+
+export function HttpLoaderFactory(http: HttpClient): TranslateLoader {
+  return new TranslateHttpLoader(http,  './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [AppComponent],
@@ -22,14 +30,23 @@ import { CollectionPhotosEffects } from './store/collections-list';
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
-
+    HttpClientModule,
     // Store
     // toDo Is there a way to load the store just for the module or component in use?
     StoreModule.forRoot(reducers,),
     EffectsModule.forRoot(CollectionsEffects, CollectionPhotosEffects),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: environment.production }),
     NgbModule,
-    NavBarComponent
+    NavBarComponent,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      },
+      defaultLanguage: 'en'
+    })
+
   ],
   providers: [],
   bootstrap: [AppComponent]
