@@ -197,4 +197,20 @@
      //display:inline-block;
      vertical-align:middle;
   }
-  .ngx-gallery { display: inline-block; margin-bottom: 20px; }
+  .ngx-gallery {
+     display: block; 
+     position: relative;
+     margin: auto;
+      top: 200%;
+    }
+
+    .gallery-container{
+      display: flex;
+  flex-direction: column; /* Stack elements vertically */
+  gap: 20px; /* Add spacing between elements */
+    }
+
+    .layout-container{
+      display: flex;
+      
+    }

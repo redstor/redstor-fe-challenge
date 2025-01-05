@@ -17,43 +17,6 @@
   <!-- toDo Could you optimise this piece of code? -->
   <mat-progress-bar *ngIf="isLoading$ | async"></mat-progress-bar>
 
-  <div class="gallery" fxLayout.sm="column">
-    <!-- toDO Could you improve the styling to be responsive? -->
-    <mat-card *ngIf="photo$ | async as photo" class="preview">
-      <!-- toDO Why is throwing some console errors? -->
-
-      <mat-card-header>
-        <img mat-card-avatar [src]="photo.user.profile_image.medium" />
-        <mat-card-title>{{ photo.user.first_name }} {{ photo.user.last_name }}</mat-card-title>
-        <mat-card-subtitle *ngIf="photo.user.location">
-          <mat-icon inline>where_to_vote</mat-icon>
-          {{ photo.user.location }}
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-content>
-        <div>
-          <div>
-            <!-- toDO Is there another way to do this operation? -->
-            <!-- <p>{{ photo.description?.charAt(0)?.toUpperCase() }}{{ photo.description?.slice(1) }}</p> -->
-            <p>{{ (photo.description || '').charAt(0).toUpperCase() }}{{ (photo.description || '').slice(1) }}</p>
-
-          </div>
-          <div fxLayout="row" fxLayoutGap="12px" fxLayoutAlign="end">
-            <p fxLayoutAlign="center">
-              <mat-icon inline>favorite</mat-icon>
-              {{ photo.likes }} likes &nbsp;|&nbsp;&nbsp;
-              <mat-icon inline>visibility</mat-icon>
-              {{ photo.views }} views
-            </p>
-          </div>
-        </div>
-      </mat-card-content>
-
-      <img mat-card-image [src]="photo.urls.full" [alt]="photo.alt_description" />
-    </mat-card>
-  </div>
-
 
   <div *ngIf="photo$ | async as photo" >
     <div class="blog-card spring-fever"  
@@ -65,8 +28,7 @@
       </div>
       <div class="card-info">
         <span class="intro">Taken With : <span>{{photo?.exif?.name}}</span></span>
-        <a href="#">See More Related<span></span></a>
-        
+        <a href="#" class="btn btn-primary" role="button">See More Related<span></span></a>      
       </div>
       <div class="utility-info">
         <ul class="utility-list">
@@ -88,16 +50,19 @@
       <div class="gradient-overlay"></div>
       <div class="color-overlay"></div>
     </div><!-- /.blog-card -->
-
-    <ngx-gallery 
-    (change)="onImageChange($event)" 
-  (previewOpen)="onPreviewOpen()" 
-  (previewClose)="onPreviewClose()"
-    [options]="galleryOptions" [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
-
-    
   </div>
-
+<!-- 
+  <div class="gallery-container">
+    <h1>More Related Pictures</h1>
+    <ngx-gallery
+      class="ngx-gallery"
+      [options]="galleryOptions"
+      [images]="galleryImages"
+      (change)="onImageChange($event)"
+      (previewOpen)="onPreviewOpen()"
+      (previewClose)="onPreviewClose()">
+    </ngx-gallery>
+    </div> -->
   
   
 </div>
