@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   constructor(private store: Store<any>, private cdRef: ChangeDetectorRef,
               private translate: TranslateService,
-              private collectionFacade: CollectionsFacade) {
+              public collectionFacade: CollectionsFacade) {
     this.translate.setDefaultLang('en');
    this.store.dispatch(CollectionsActions.loadCollections({}));
    //this.collectionFacade.loadCollections(1,1)
@@ -80,11 +80,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     .select(selectCollections)
     .pipe(takeUntil(this.destroy$))
     .subscribe((collections) => {
+      console.log(collections)
       this.collections = collections || [];
 
       //Using the pageSize as lengthOfCollection cause the api is returning TotalOf = 1498 but only allows only 10 items to be showing or streamed
       //this.pageSize = collections?.length
-
+      
       this.isLoading = false;
       //this.pageSize = collections.
      // this.cdRef.detectChanges()
@@ -93,7 +94,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   this.store.select(selectTotalPages).subscribe((totalPages)=>{
 
-
+    
     this.pageSize =  totalPages
   })
   }
@@ -120,7 +121,7 @@ export class HomeComponent implements OnInit, OnDestroy {
       this.collectionFacade.loadCollections($event.pageIndex + 1, this.pageSize)
     }
 
-  switchLang(lang: any) {
-    this.translate.use(lang?.value);
-  }
+    switchLang(lang: any) {
+      this.translate.use(lang?.value);
+    }
 }

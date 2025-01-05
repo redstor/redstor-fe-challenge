@@ -20,7 +20,7 @@ export class CollectionComponent implements OnInit, OnDestroy  {
   private destroy$ = new Subject<void>();
   constructor(
     private store: Store<any>,
-    private router: Router,
+    public router: Router,
     private activatedRoute: ActivatedRoute)
     {
 

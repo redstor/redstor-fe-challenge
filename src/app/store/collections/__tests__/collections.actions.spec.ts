@@ -5,7 +5,7 @@ describe('Collections Actions', () => {
 
   describe('loadCollections', () => {
     it('should create an action to load collections', () => {
-      const action = CollectionsActions.loadCollections();
+      const action = CollectionsActions.loadCollections({});
       expect(action.type).toBe('[Collections] Load Collections');
     });
   });
@@ -168,7 +168,10 @@ describe('Collections Actions', () => {
         ],
       }];
 
-      const action = CollectionsActions.loadCollectionsSuccess(collections);
+      const action = CollectionsActions.loadCollectionsSuccess({
+        collections: collections,
+        totalPages: '123'
+      });
       expect(action.type).toBe('[Collections] Load Collections success');
       expect(action.collections).toEqual(collections);
     });

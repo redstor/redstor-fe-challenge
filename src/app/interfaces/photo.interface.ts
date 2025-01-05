@@ -35,7 +35,7 @@ export interface IPhoto {
   };
   likes: number;
   views: number;
-  
+
 }
 
 export interface IPhotoSingle {
@@ -252,3 +252,122 @@ export interface IRelatedCollection {
     };
   };
 }
+
+
+export const mockPhotos: IPhoto[] = [
+  {
+    id: '1',
+    width: 1920,
+    height: 1080,
+    color: '#ff5733',
+    description: 'Beautiful landscape with mountains and a river.',
+    alt_description: 'A breathtaking view of mountains and a river',
+    urls: {
+      raw: 'https://example.com/photo1/raw',
+      full: 'https://example.com/photo1/full',
+      regular: 'https://example.com/photo1/regular',
+      small: 'https://example.com/photo1/small',
+      thumb: 'https://example.com/photo1/thumb',
+      small_s3: 'https://example.com/photo1/small_s3',
+    },
+    links: {
+      self: 'https://example.com/photo1',
+      html: 'https://example.com/photo1/html',
+      download: 'https://example.com/photo1/download',
+      download_location: 'https://example.com/photo1/download_location',
+    },
+    user: {
+      id: 'user1',
+      username: 'johndoe',
+      name: 'John Doe',
+      first_name: 'John',
+      last_name: 'Doe',
+      profile_image: {
+        large: 'https://example.com/johndoe/large.jpg',
+        medium: 'https://example.com/johndoe/medium.jpg',
+        small: 'https://example.com/johndoe/small.jpg',
+      },
+      portfolio_url: 'https://example.com/johndoe/portfolio',
+      location: 'New York, USA',
+    },
+    likes: 150,
+    views: 1200,
+  },
+  {
+    id: '2',
+    width: 1600,
+    height: 900,
+    color: '#c70039',
+    description: 'A beautiful sunset over the ocean.',
+    alt_description: 'Sunset over the ocean with vibrant colors.',
+    urls: {
+      raw: 'https://example.com/photo2/raw',
+      full: 'https://example.com/photo2/full',
+      regular: 'https://example.com/photo2/regular',
+      small: 'https://example.com/photo2/small',
+      thumb: 'https://example.com/photo2/thumb',
+      small_s3: 'https://example.com/photo2/small_s3',
+    },
+    links: {
+      self: 'https://example.com/photo2',
+      html: 'https://example.com/photo2/html',
+      download: 'https://example.com/photo2/download',
+      download_location: 'https://example.com/photo2/download_location',
+    },
+    user: {
+      id: 'user2',
+      username: 'janesmith',
+      name: 'Jane Smith',
+      first_name: 'Jane',
+      last_name: 'Smith',
+      profile_image: {
+        large: 'https://example.com/janesmith/large.jpg',
+        medium: 'https://example.com/janesmith/medium.jpg',
+        small: 'https://example.com/janesmith/small.jpg',
+      },
+      portfolio_url: 'https://example.com/janesmith/portfolio',
+      location: 'Los Angeles, USA',
+    },
+    likes: 200,
+    views: 1500,
+  },
+  {
+    id: '3',
+    width: 1280,
+    height: 720,
+    color: '#900c3f',
+    description: 'A calm lake surrounded by trees and mountains.',
+    alt_description: 'A serene lake with trees and mountains in the background',
+    urls: {
+      raw: 'https://example.com/photo3/raw',
+      full: 'https://example.com/photo3/full',
+      regular: 'https://example.com/photo3/regular',
+      small: 'https://example.com/photo3/small',
+      thumb: 'https://example.com/photo3/thumb',
+      small_s3: 'https://example.com/photo3/small_s3',
+    },
+    links: {
+      self: 'https://example.com/photo3',
+      html: 'https://example.com/photo3/html',
+      download: 'https://example.com/photo3/download',
+      download_location: 'https://example.com/photo3/download_location',
+    },
+    user: {
+      id: 'user3',
+      username: 'michaeljohnson',
+      name: 'Michael Johnson',
+      first_name: 'Michael',
+      last_name: 'Johnson',
+      profile_image: {
+        large: 'https://example.com/michaeljohnson/large.jpg',
+        medium: 'https://example.com/michaeljohnson/medium.jpg',
+        small: 'https://example.com/michaeljohnson/small.jpg',
+      },
+      portfolio_url: 'https://example.com/michaeljohnson/portfolio',
+      location: 'Chicago, USA',
+    },
+    likes: 80,
+    views: 950,
+  }
+];
+
