@@ -1,6 +1,6 @@
 import { ICollection } from '@app/interfaces';
 import { createReducer, on } from '@ngrx/store';
-import { CollectionsActions } from './collections.actions';
+import { CollectionsActions } from '@app/store';
 
 export const collectionsFeatureKey = 'collections';
 

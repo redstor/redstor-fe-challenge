@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { UnsplashService } from '@app/services';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { CollectionsActions } from './collections.actions';
+import { CollectionsActions } from '@app/store';
 import { map, switchMap } from 'rxjs';
 
 @Injectable()
