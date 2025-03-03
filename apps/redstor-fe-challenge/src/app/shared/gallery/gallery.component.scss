@@ -1,0 +1,17 @@
+.responsive-card {
+  width: 200px;
+  img {
+    width: 200px;
+    height: 270px;
+    margin-bottom: 10px;
+  }
+}
+
+.paginator,
+.no-records {
+  max-width: 86vw;
+  margin: 0 auto;
+  padding: 12px;
+  place-content: center;
+  display: flex;
+}

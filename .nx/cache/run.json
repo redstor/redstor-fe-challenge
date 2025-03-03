@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx build redstor-fe-challenge",
+    "startTime": "2025-03-03T10:03:49.031Z",
+    "endTime": "2025-03-03T10:04:05.388Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "redstor-fe-challenge:build:production",
+      "target": "build",
+      "projectName": "redstor-fe-challenge",
+      "hash": "13870580866963181120",
+      "startTime": "2025-03-03T10:03:49.037Z",
+      "endTime": "2025-03-03T10:04:05.379Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}

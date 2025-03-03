@@ -1,0 +1,21 @@
+<div class="breadcrumbs">
+  @for (item of menuItem; track item.id; let index = $index, last = $last) { @if (index > 0) {
+  <span>></span>
+  } @if (last) {
+  <a class="active">
+    <span>{{ item.title | translate }}</span>
+  </a>
+  } @else { @if (item.path === '') {
+  <a (click)="handleGotoCollection()">
+    <span>{{ item.title | translate }}</span>
+  </a>
+  } @else {
+  <a [routerLink]="item.path">
+    <span>{{ item.title | translate }}</span>
+  </a>
+  } } }
+
+  <span class="toggle-language" (click)="toggleLanguage()">
+    <img [src]="selectedLang()" alt="language" />
+  </span>
+</div>

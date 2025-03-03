@@ -1,0 +1,463 @@
+{
+  "version": "6.0",
+  "nxVersion": "20.4.6",
+  "pathMappings": {
+    "@app/*": [
+      "apps/redstor-fe-challenge/src/app/*"
+    ],
+    "@environments/*": [
+      "apps/redstor-fe-challenge/src/environments/*"
+    ],
+    "ui-shared": [
+      "libs/ui-shared/src/index.ts"
+    ],
+    "util": [
+      "libs/util/src/index.ts"
+    ]
+  },
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".editorconfig",
+        "hash": "6686520031028425313"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "6846920586803828492"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "14930458215421671269"
+      },
+      {
+        "file": "README.md",
+        "hash": "8447320454897352421"
+      },
+      {
+        "file": "eslint.config.mjs",
+        "hash": "9761519491093790353"
+      },
+      {
+        "file": "karma.conf.js",
+        "hash": "871350846792631634"
+      },
+      {
+        "file": "libs/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "nx.json",
+        "hash": "14919453507574308905"
+      },
+      {
+        "file": "package.json",
+        "hash": "12959957424862464057"
+      },
+      {
+        "file": "tools/generators/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "tools/tsconfig.tools.json",
+        "hash": "16088922570277978783"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "17000769607636642816"
+      }
+    ],
+    "projectFileMap": {
+      "util": [
+        {
+          "file": "libs/util/README.md",
+          "hash": "16489080038283963616"
+        },
+        {
+          "file": "libs/util/eslint.config.mjs",
+          "hash": "67656967039059263"
+        },
+        {
+          "file": "libs/util/project.json",
+          "hash": "17931574933970339615"
+        },
+        {
+          "file": "libs/util/src/index.ts",
+          "hash": "7300376377820108853"
+        },
+        {
+          "file": "libs/util/src/lib/util/util.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/util/src/lib/util/util.component.html",
+          "hash": "17682403691279659834"
+        },
+        {
+          "file": "libs/util/src/lib/util/util.component.ts",
+          "hash": "889624208117612634"
+        },
+        {
+          "file": "libs/util/tsconfig.json",
+          "hash": "5777024872976636135"
+        },
+        {
+          "file": "libs/util/tsconfig.lib.json",
+          "hash": "7011189300034302924"
+        }
+      ],
+      "ui-shared": [
+        {
+          "file": "libs/ui-shared/README.md",
+          "hash": "17968459946875966760"
+        },
+        {
+          "file": "libs/ui-shared/eslint.config.mjs",
+          "hash": "67656967039059263"
+        },
+        {
+          "file": "libs/ui-shared/project.json",
+          "hash": "15789724792692769831"
+        },
+        {
+          "file": "libs/ui-shared/src/index.ts",
+          "hash": "11793944530589923270"
+        },
+        {
+          "file": "libs/ui-shared/src/lib/ui-shared/ui-shared.component.css",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/ui-shared/src/lib/ui-shared/ui-shared.component.html",
+          "hash": "1622478381430185017"
+        },
+        {
+          "file": "libs/ui-shared/src/lib/ui-shared/ui-shared.component.ts",
+          "hash": "10527938847132049362"
+        },
+        {
+          "file": "libs/ui-shared/tsconfig.json",
+          "hash": "5777024872976636135"
+        },
+        {
+          "file": "libs/ui-shared/tsconfig.lib.json",
+          "hash": "7011189300034302924"
+        }
+      ],
+      "redstor-fe-challenge": [
+        {
+          "file": "apps/redstor-fe-challenge/project.json",
+          "hash": "8140587596714764715"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/app-routing.module.ts",
+          "hash": "10047622965108917709"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/app.component.html",
+          "hash": "13732785681278115"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/app.component.spec.ts",
+          "hash": "4602775525849367135"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/app.component.ts",
+          "hash": "8201363339777679444"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/app.module.ts",
+          "hash": "5284672338705697828"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/collection-routing.module.ts",
+          "hash": "14606752322488556329"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/collection.component.html",
+          "hash": "948519760179192477"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/collection.component.spec.ts",
+          "hash": "17109888643224440852"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/collection.component.ts",
+          "hash": "2869567739658822729"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/collection.module.ts",
+          "hash": "16248193693599405662"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/collection/index.ts",
+          "hash": "16294823483543496729"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/home/home.component.html",
+          "hash": "8974096139526989775"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/home/home.component.spec.ts",
+          "hash": "8299678206951836015"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/home/home.component.ts",
+          "hash": "5505555451815802281"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/home/home.module.ts",
+          "hash": "14193053859325897055"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/home/index.ts",
+          "hash": "3443126775592909069"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/index.ts",
+          "hash": "1356316633880537328"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/index.ts",
+          "hash": "18391520061169536677"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/photo-routing.module.ts",
+          "hash": "4523821736244435665"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/photo.component.html",
+          "hash": "5357197905482587795"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/photo.component.spec.ts",
+          "hash": "1609218764511722404"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/photo.component.ts",
+          "hash": "3030347038664224158"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/components/photo/photo.module.ts",
+          "hash": "8352071585598850155"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/interfaces/breadcrumb.interface.ts",
+          "hash": "15043766271746845213"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/interfaces/collection.interface.ts",
+          "hash": "6599966652838390684"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/interfaces/index.ts",
+          "hash": "11198962721244121038"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/interfaces/photo.interface.ts",
+          "hash": "16765296318404033183"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/__tests__/language.service.spec.ts",
+          "hash": "6054736816267838107"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/__tests__/paginator.service.spec.ts",
+          "hash": "15119421958272805678"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/__tests__/unsplash.service.spec.ts",
+          "hash": "18167879907806025546"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/index.ts",
+          "hash": "8685801372530198186"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/language.service.ts",
+          "hash": "3829039022021287205"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/paginator.service.ts",
+          "hash": "11075061928573836090"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/services/unsplash.service.ts",
+          "hash": "1331580498639444850"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/breadcrumbs/breadcrumbs.component.html",
+          "hash": "5354135235547229764"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/breadcrumbs/breadcrumbs.component.scss",
+          "hash": "8803648637651395152"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/breadcrumbs/breadcrumbs.component.spec.ts",
+          "hash": "11075782583293930529"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/breadcrumbs/breadcrumbs.component.ts",
+          "hash": "3471324270962926703"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/gallery/gallery.component.html",
+          "hash": "10496905822440379577"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/gallery/gallery.component.scss",
+          "hash": "757333189627253655"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/gallery/gallery.component.spec.ts",
+          "hash": "14868297385958856308"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/gallery/gallery.component.ts",
+          "hash": "12790943108658228404"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/header/header.component.html",
+          "hash": "8313455281869363307"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/header/header.component.scss",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/header/header.component.spec.ts",
+          "hash": "10767227554100984306"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/shared/header/header.component.ts",
+          "hash": "368459691642588834"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/__tests__/collections.actions.spec.ts",
+          "hash": "2236573081826813751"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/__tests__/collections.effects.spec.ts",
+          "hash": "4762394710814868930"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/__tests__/collections.reducer.spec.ts",
+          "hash": "918985827894455659"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/__tests__/collections.selectors.spec.ts",
+          "hash": "7910115991470532720"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/collections.actions.ts",
+          "hash": "8592731670440263056"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/collections.effects.ts",
+          "hash": "16454299886120434537"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/collections.facade.ts",
+          "hash": "8472268786660161864"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/collections.reducer.ts",
+          "hash": "17818647187229549572"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/collections.selectors.ts",
+          "hash": "17743607552822949104"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/collections/index.ts",
+          "hash": "11701897320894055923"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/app/store/index.ts",
+          "hash": "10200791453771653087"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/assets/i18n/en.json",
+          "hash": "15903763074269139690"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/assets/i18n/pt.json",
+          "hash": "1411778135264864658"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/assets/images/en.png",
+          "hash": "609851823718998452"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/assets/images/pt.png",
+          "hash": "9854102417888883942"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/environments/environment.model.ts",
+          "hash": "12965081332341002736"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/environments/environment.prod.ts",
+          "hash": "191367459135324700"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/environments/environment.ts",
+          "hash": "6785304550440556045"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/favicon.ico",
+          "hash": "16335215995649167094"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/index.html",
+          "hash": "15383105854496879952"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/main.ts",
+          "hash": "760372990395499648"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/base/reset.scss",
+          "hash": "18086711227600675340"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/components/_card.scss",
+          "hash": "14409457950305197372"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/layout/layout.scss",
+          "hash": "9229170431224302437"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/main.scss",
+          "hash": "2687207264180245646"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/theme/material-theme.scss",
+          "hash": "10789663004148302308"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/sass/vendor-extensions/material.scss",
+          "hash": "15046439346208174044"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/src/styles.scss",
+          "hash": "6519806347592486805"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/tsconfig.app.json",
+          "hash": "2381145790002888757"
+        },
+        {
+          "file": "apps/redstor-fe-challenge/tsconfig.spec.json",
+          "hash": "6934073382702879898"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<app-breadcrumbs [menuItem]="menuItem"></app-breadcrumbs>
+<div class="layout-container">
+  @if (isLoading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  } @else {
+  <app-gallery
+    [itemList]="photos()"
+    [isPhotoMode]="true"
+    [totalRecords]="totalRecords"
+    [perPage]="perPage()"
+    [currentPage]="currentPage()"
+    (navigateEvent)="onNavigateEvent($event)"
+  ></app-gallery>
+  }
+</div>

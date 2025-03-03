@@ -1,0 +1,364 @@
+{
+  "apps/redstor-fe-challenge": {
+    "root": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "generators": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "generators.@schematics/angular:component": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "generators.@schematics/angular:component.style": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.executor": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.defaultConfiguration": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.outputPath": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.index": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.main": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.polyfills": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.tsConfig": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.inlineStyleLanguage": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.assets": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.styles": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.scripts": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.budgets": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.fileReplacements": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.production.outputHashing": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.buildOptimizer": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.optimization": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.vendorChunk": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.extractLicenses": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.sourceMap": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.configurations.development.namedChunks": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.executor": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.defaultConfiguration": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.production.buildTarget": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve.configurations.development.buildTarget": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.executor": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.extract-i18n.options.buildTarget": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.executor": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.polyfills": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.tsConfig": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.inlineStyleLanguage": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.assets": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.styles": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.test.options.scripts": [
+      "apps/redstor-fe-challenge/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.build.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.test.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "libs/ui-shared": {
+    "root": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "libs/ui-shared/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  },
+  "libs/util": {
+    "root": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "prefix": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.executor": [
+      "libs/util/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.cache": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json",
+      "nx/target-defaults"
+    ],
+    "targets.lint.parallelism": [
+      "nx.json",
+      "nx/target-defaults"
+    ]
+  }
+}

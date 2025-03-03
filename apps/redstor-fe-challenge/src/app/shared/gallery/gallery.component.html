@@ -1,0 +1,36 @@
+<div class="gallery">
+  @for (item of itemList; track item.id;) { @if (!isPhotoMode) {
+  <mat-card class="gallery-item thumbnails responsive-card" [routerLink]="'/collection/' + item.id">
+    <img mat-card-image [src]="item.cover_photo?.urls.thumb" [alt]="item.cover_photo?.description" />
+    <mat-card-content>
+      <p class="title">{{ item.title }}</p>
+    </mat-card-content>
+  </mat-card>
+  } @else {
+  <mat-card class="gallery-item thumbnails responsive-card" (click)="handleGotoPhoto(item)">
+    <img mat-card-image [src]="item.urls.thumb" [alt]="item.alt_description" />
+    <mat-card-content fxLayout="row" fxLayoutAlign="end" fxLayoutGap="12px">
+      <p>
+        <mat-icon inline>favorite</mat-icon>
+        {{ item.likes }} {{ 'views' | translate }}
+      </p>
+    </mat-card-content>
+  </mat-card>
+  } }
+</div>
+
+@if (itemList.length > 0) {
+<div class="paginator">
+  <mat-paginator
+    #paginator
+    [length]="totalRecords()"
+    [pageIndex]="currentPage"
+    [pageSize]="perPage"
+    [pageSizeOptions]="pageSizeOptions"
+    [showFirstLastButtons]="true"
+    (page)="onPageEvent($event)"
+  ></mat-paginator>
+</div>
+} @else {
+<div class="no-records">{{ 'noData' | translate }}</div>
+}
