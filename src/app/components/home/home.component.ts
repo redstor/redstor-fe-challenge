@@ -1,30 +1,36 @@
-import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ICollection } from '@app/interfaces';
-import { UnsplashService } from '@app/services';
+import { Component, OnInit, inject, ChangeDetectionStrategy, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatCardModule } from '@angular/material/card';
+import { TranslateModule } from '@ngx-translate/core';
+import { Store } from '@ngrx/store';
+import * as CollectionsStore from '@app/store/collections';
+import { toSignal } from '@angular/core/rxjs-interop';
 
-// toDo Transform this module in a standalone component
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatToolbarModule,
+    MatProgressBarModule,
+    MatCardModule,
+    TranslateModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
-  readonly unsplashService: UnsplashService = inject(UnsplashService);
+  private store = inject(Store);
 
-  // toDo Why the changes are not reflected in the UI?
-  isLoading: boolean = false;
-  collections: ICollection[] = [];
+  isLoading = toSignal(this.store.select(CollectionsStore.CollectionsSelectors.selectIsLoading), { initialValue: false });
+
+  collections = toSignal(this.store.select(CollectionsStore.CollectionsSelectors.selectCollections), { initialValue: [] });
 
   ngOnInit(): void {
-    // toDo Improve this call using the store (ngrx)
-    this.isLoading = true;
-
-    // toDo What's happening with this subscription in case the component is destroyed?
-    // toDo Is there another way to do this operation?
-    // toDo Could we add a pagination?
-    this.unsplashService.listCollections().subscribe(collections => {
-      this.collections = collections?.response?.results || [];
-      this.isLoading = false;
-    });
+    this.store.dispatch(CollectionsStore.CollectionsActions.loadCollections());
   }
 }
