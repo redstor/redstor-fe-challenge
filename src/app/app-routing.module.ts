@@ -1,6 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { HomeComponent, CollectionComponent, PhotoComponent } from './components';
+import { HomeComponent } from '@app/components/home/home.component';
+import {
+  CollectionComponent
+} from '@app/components/collection/collection.component';
+import { PhotoComponent } from '@app/components/photo/photo.component';
 
 // toDo How could we improve this routing?
 const routes: Routes = [

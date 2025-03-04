@@ -3,5 +3,5 @@ import { IEnvironment } from '@environments/environment.model';
 
 export const environment: IEnvironment = {
   production: false,
-  unsplashAccessKey: 'UNSPLASH_ACCESS_KEY'
+  unsplashAccessKey: '-5W0c7NNrc7gxxaMrKqHXN-1QjyfJgJ4ZBgHZPt-eQQ'
 };

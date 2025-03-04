@@ -1,35 +1,41 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, inject, signal, effect } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { IPhoto } from '@app/interfaces';
 import { UnsplashService } from '@app/services';
+import { CommonModule } from '@angular/common';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-collection',
-  templateUrl: './collection.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  standalone: true,
+  imports: [CommonModule, RouterModule, MatToolbarModule, MatProgressBarModule, MatCardModule, MatIconModule],
+  templateUrl: './collection.component.html'
 })
 export class CollectionComponent implements OnInit {
-  private readonly unsplashService: UnsplashService = inject(UnsplashService);
-  private readonly router: Router = inject(Router);
-  private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+  private readonly unsplashService = inject(UnsplashService);
 
-  readonly photos$: BehaviorSubject<IPhoto[]> = new BehaviorSubject<IPhoto[]>([]);
-  // toDo Is there another way using new Angular features to replace rjxs
-  readonly isLoading$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private readonly router = inject(Router);
+
+  private readonly activatedRoute = inject(ActivatedRoute);
+
+  photos = signal<IPhoto[]>([]);
+
+  isLoading = signal<boolean>(true);
 
   ngOnInit(): void {
-    this.isLoading$.next(true);
     const collectionId = this.activatedRoute.snapshot.params['collectionId'];
 
     this.unsplashService.listCollectionPhotos(collectionId).subscribe(photos => {
-      this.photos$.next(photos?.response?.results || []);
-      this.isLoading$.next(false);
+      this.photos.set(photos?.response?.results || []);
+      this.isLoading.set(false);
     });
   }
 
   handleGotoPhoto(photo: IPhoto) {
     const collectionId = this.activatedRoute.snapshot.params['collectionId'];
-    return this.router.navigate(['collection', collectionId, 'photo', photo.id]);
+    this.router.navigate(['collection', collectionId, 'photo', photo.id]);
   }
 }
