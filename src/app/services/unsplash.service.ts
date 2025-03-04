@@ -13,6 +13,7 @@ export class UnsplashService {
   api;
 
   constructor() {
+    console.log(environment)
     this.api = createApi({ accessKey: environment.unsplashAccessKey });
   }
 

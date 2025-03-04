@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { UnsplashService } from '@app/services';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { CollectionsActions } from './collections.actions';
-import { map, switchMap } from 'rxjs';
+import { catchError, map, switchMap, of } from 'rxjs';
 
 @Injectable()
 export class CollectionsEffects {
@@ -12,17 +12,23 @@ export class CollectionsEffects {
   loadCollections$ = createEffect(() =>
     this.actions$.pipe(
       ofType(CollectionsActions.loadCollections),
-      switchMap(() =>
-        this.unsplash
-          .listCollections()
-          .pipe(
-            map(result =>
-              result.type === 'success'
-                ? CollectionsActions.loadCollectionsSuccess(result.response.results || [])
-                : CollectionsActions.loadCollectionsFailure()
-            )
-          )
-      )
+      switchMap(() => {
+        return this.unsplash.listCollections().pipe(
+          map(result =>
+            result.type === 'success'
+              ? CollectionsActions.loadCollectionsSuccess(result.response.results || [] )
+              : CollectionsActions.loadCollectionsFailure()
+          ),
+          catchError(error => of(CollectionsActions.loadCollectionsFailure()))
+        );
+      })
+    )
+  );
+
+  loadCollectionsStart$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(CollectionsActions.loadCollections),
+      map(() => CollectionsActions.loadCollectionsStart())
     )
   );
 }

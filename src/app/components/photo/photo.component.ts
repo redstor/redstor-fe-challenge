@@ -1,33 +1,50 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IPhoto } from '@app/interfaces';
 import { UnsplashService } from '@app/services';
-import { BehaviorSubject, Observable, map } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
 
-// toDo Is there a way to improve the rendering strategy in this component?
 @Component({
   selector: 'app-photo',
-  templateUrl: './photo.component.html'
+  templateUrl: './photo.component.html',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatProgressBarModule,
+    MatCardModule,
+    MatIconModule,
+    MatToolbarModule
+  ]
 })
 export class PhotoComponent implements OnInit {
-  private readonly unsplashService: UnsplashService = inject(UnsplashService);
-  private readonly router: Router = inject(Router);
-  private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+  private readonly unsplashService = inject(UnsplashService);
 
-  readonly photo$: BehaviorSubject<IPhoto> = new BehaviorSubject<IPhoto>({} as IPhoto);
-  readonly isLoading$: Observable<boolean> = this.photo$.pipe(map(p => !p));
+  private readonly router = inject(Router);
+
+  private readonly activatedRoute = inject(ActivatedRoute);
+
+  photo = signal<any>(null);
+
+  isLoading = signal<boolean>(true);
 
   ngOnInit(): void {
     const photoId = this.activatedRoute.snapshot.params['photoId'];
 
-    this.unsplashService.getPhoto(photoId).subscribe(photo => {
-      // toDo Is there a better way to improve this object mapping?
-      this.photo$.next(photo.response as unknown as IPhoto);
+    this.unsplashService.getPhoto(photoId).subscribe(photoResponse => {
+      if (photoResponse && photoResponse.response) {
+        this.photo.set(photoResponse.response);
+      }
+      this.isLoading.set(false);
     });
   }
 
   handleGotoCollection() {
     const collectionId = this.activatedRoute.snapshot.params['collectionId'];
-    return this.router.navigate(['collection', collectionId]);
+    this.router.navigate(['collection', collectionId]);
   }
 }
