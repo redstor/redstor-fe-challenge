@@ -93,10 +93,18 @@
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@angular-devkit/build-angular:karma",
       "options": {
-        "jestConfig": "apps/client-gateway/jest.config.ts"
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "tsConfig": "apps/redstor/tsconfig.spec.json",
+        "inlineStyleLanguage": "scss",
+        "assets": ["apps/redstor/src/favicon.ico", "apps/redstor/src/assets"],
+        "styles": [
+          "@angular/material/prebuilt-themes/deeppurple-amber.css",
+          "apps/redstor/src/sass/main.scss",
+          "apps/redstor/src/styles.scss"
+        ],
+        "scripts": []
       }
     }
   }
