@@ -1,0 +1,5 @@
+<div class="breadcrumbs">
+  <a *ngFor="let crumb of breadcrumbs" routerLink="{{crumb.path}}">
+    {{crumb.label | translate}}
+  </a>
+</div>

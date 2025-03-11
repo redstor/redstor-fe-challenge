@@ -11,9 +11,10 @@
     "lib": ["ES2022", "dom"],
     "baseUrl": "./",
     "paths": {
-      "@app/*": ["src/app/*"],
-      "@environments/*": ["src/environments/*"],
-      "matt-ui": ["libs/matt-ui/src/index.ts"]
-    }
+      "@app/*": ["apps/redstor/src/app/*"],
+      "@environments/*": ["apps/redstor/src/environments/*"],
+      "@matt-ui/*": ["libs/matt-ui/src/lib/*"]
+    },
+    "skipLibCheck": true
   }
 }

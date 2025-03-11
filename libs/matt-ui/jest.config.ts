@@ -1,8 +1,8 @@
 export default {
-  displayName: 'matt-ui',
+  displayName: 'breadcrumb',
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  coverageDirectory: '../../coverage/libs/matt-ui',
+  coverageDirectory: '../../coverage/libs/breadcrumb',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',
