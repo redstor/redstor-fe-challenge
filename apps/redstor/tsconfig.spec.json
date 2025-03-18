@@ -3,8 +3,7 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "module": "commonjs",
-    "types": ["jest", "node"],
-    "target": "es2016"
+    "types": ["jasmine", "node"],
   },
-  "include": ["jest.config.ts", "**/*.test.ts", "**/*.spec.ts", "**/*.d.ts"]
+  "include": ["karma.conf.js", "**/*.test.ts", "*/**/*.spec.ts", "**/*.d.ts"]
 }

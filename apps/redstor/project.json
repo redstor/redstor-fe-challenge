@@ -96,6 +96,7 @@
       "executor": "@angular-devkit/build-angular:karma",
       "options": {
         "polyfills": ["zone.js", "zone.js/testing"],
+        "karmaConfig": "apps/redstor/karma.conf.js",
         "tsConfig": "apps/redstor/tsconfig.spec.json",
         "inlineStyleLanguage": "scss",
         "assets": ["apps/redstor/src/favicon.ico", "apps/redstor/src/assets"],
