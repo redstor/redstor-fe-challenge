@@ -6,13 +6,30 @@ export const collectionsFeatureKey = 'collections';
 
 export interface State {
   collections: ICollection[];
+  loading: boolean;
 }
 
 export const initialState: State = {
-  collections: []
+  collections: [],
+  loading: false,
 };
 
 export const reducer = createReducer(
   initialState,
-  on(CollectionsActions.loadCollectionsSuccess, (state, { collections }) => ({ ...state, collections }))
+
+  on(CollectionsActions.loadCollections, (state) => ({
+    ...state,
+    loading: true,
+  })),
+
+  on(CollectionsActions.loadCollectionsSuccess, (state, { collections }) => ({
+    ...state,
+    collections,
+    loading: false,
+  })),
+
+  on(CollectionsActions.loadCollectionsFailure, (state) => ({
+    ...state,
+    loading: false,
+  }))
 );

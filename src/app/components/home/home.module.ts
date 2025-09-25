@@ -5,10 +5,11 @@ import { CommonModule } from '@angular/common';
 import { HomeComponent } from './home.component';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import {MatButtonModule} from '@angular/material/button';
 
 @NgModule({
-  declarations: [HomeComponent],
-  imports: [CommonModule, RouterModule, MatToolbarModule, MatProgressBarModule, MatCardModule],
+  declarations: [],
+  imports: [HomeComponent, CommonModule, RouterModule, MatToolbarModule, MatProgressBarModule, MatCardModule, MatButtonModule],
   exports: [HomeComponent]
 })
 export class HomeModule {}

@@ -6,23 +6,20 @@ import { map, switchMap } from 'rxjs';
 
 @Injectable()
 export class CollectionsEffects {
-  private readonly actions$: Actions = inject(Actions);
-  private readonly unsplash: UnsplashService = inject(UnsplashService);
+  private readonly actions$ = inject(Actions);
+  private readonly unsplash = inject(UnsplashService);
 
-  loadCollections$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(CollectionsActions.loadCollections),
-      switchMap(() =>
-        this.unsplash
-          .listCollections()
-          .pipe(
-            map(result =>
-              result.type === 'success'
-                ? CollectionsActions.loadCollectionsSuccess(result.response.results || [])
-                : CollectionsActions.loadCollectionsFailure()
-            )
-          )
+ loadCollections$ = createEffect(() =>
+  this.actions$.pipe(
+    ofType(CollectionsActions.loadCollections),
+    switchMap(() =>
+      this.unsplash.listCollections().pipe(
+        map(result =>
+          CollectionsActions.loadCollectionsSuccess(result?.results || [])
+        ),
       )
     )
-  );
+  )
+);
+
 }

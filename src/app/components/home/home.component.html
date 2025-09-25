@@ -1,27 +1,38 @@
-<!-- toDo Could you optimise this piece of code? -->
-<mat-toolbar>
-  <span>Redstor FE Challenger</span>
+<!-- Optimized Toolbar -->
+<mat-toolbar color="primary" class="app-toolbar">
+  <span>Redstor FE Challenge</span>
 </mat-toolbar>
 
-<!-- toDo Could you optimise this piece of code? -->
-<div class="breadcrumbs">
-  <a class="active"><span>Collections</span></a>
-</div>
+<!-- Optimized Breadcrumbs (component or inline) -->
+<nav class="breadcrumbs">
+  <a class="active">Collections</a>
+</nav>
 
+<!-- Layout Container -->
 <div class="layout-container">
-  <!-- toDo Could you optimise this piece of code? -->
-  <mat-progress-bar *ngIf="isLoading"></mat-progress-bar>
+  <mat-progress-bar *ngIf="isLoading" mode="indeterminate" color="accent" aria-label="Loading collections"></mat-progress-bar>
 
   <div class="gallery">
-    <!-- toDo Is there another way to rewrite this with new Angular 17 features? -->
-    <ng-container *ngFor="let collection of collections">
-      <!-- toDO Could you improve the styling to be responsive? -->
-      <mat-card class="gallery-item thumbnails" [routerLink]="'/collection/' + collection.id">
-        <img mat-card-image [src]="collection.cover_photo.urls.small" [alt]="collection.cover_photo.description" />
-        <mat-card-content>
-          <p class="title">{{ collection.title }}</p>
-        </mat-card-content>
-      </mat-card>
-    </ng-container>
+    <mat-card
+      class="gallery-item"
+      *ngFor="let collection of collections; trackBy: trackById"
+      [routerLink]="['/collection', collection.id]"
+      tabindex="0"
+      aria-label="View collection {{ collection.title }}"
+    >
+      <img
+        mat-card-image
+        [src]="collection.cover_photo.urls.small || 'assets/fallback.jpg'"
+        [alt]="collection.cover_photo.description || 'Collection image'"
+        loading="lazy"
+      />
+      <mat-card-content>
+        <p class="title">{{ collection.title }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="load-more" *ngIf="collections.length < total && !isLoading">
+    <button mat-raised-button color="primary" (click)="loadMore()">Load More</button>
   </div>
 </div>
