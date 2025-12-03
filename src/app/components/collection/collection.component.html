@@ -2,30 +2,35 @@
 <mat-toolbar>
   <span>Redstor FE Challenger</span>
 </mat-toolbar>
-
+ <app-translator></app-translator>
 <!-- toDo Could you optimise this piece of code? -->
 <div class="breadcrumbs">
-  <a routerLink="/"><span>Collections</span></a>
+  <a routerLink="/"><span>{{'Collections' | translate}}</span></a>
   <span>></span>
-  <a class="active"><span>Collection</span></a>
+  <a class="active"><span>{{'Collection' | translate}}</span></a>
 </div>
 
 <div class="layout-container">
   <!-- toDo Could you optimise this piece of code? -->
-  <mat-progress-bar *ngIf="isLoading$ | async"></mat-progress-bar>
+  <mat-progress-bar mode="indeterminate" *ngIf="isLoading()"></mat-progress-bar>
 
   <div class="gallery">
     <!-- toDO Could you improve the styling to be responsive? -->
-    <ng-container *ngFor="let photo of photos$ | async">
+    @if((photos() && photos().length > 0)){
+      <ng-container *ngFor="let photo of photos()">
       <mat-card class="gallery-item thumbnails" (click)="handleGotoPhoto(photo)">
         <img mat-card-image [src]="photo.urls.small" [alt]="photo.alt_description" />
-        <mat-card-content fxLayout="row" fxLayoutAlign="end" fxLayoutGap="12px">
+        <mat-card-content class="card-content-custom">
           <p>
-            <mat-icon inline>favorite</mat-icon>
-            {{ photo.likes }} likes
+            <mat-icon inline>{{'favorite' | translate}}</mat-icon>
+            {{ photo.likes }} {{'likes' | translate}}
           </p>
         </mat-card-content>
       </mat-card>
     </ng-container>
+    }@else if(!isLoading()){
+      <p class="">{{'This collection has no images' | translate}}</p>
+    }
   </div>
 </div>
+

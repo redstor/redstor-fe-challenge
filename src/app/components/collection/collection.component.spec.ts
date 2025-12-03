@@ -11,7 +11,7 @@ describe('CollectionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [provideMockStore()],
-      declarations: [CollectionComponent],
+      declarations: [],
       imports: [RouterTestingModule.withRoutes([])]
     }).compileComponents();
   });

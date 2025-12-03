@@ -6,10 +6,12 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CollectionComponent } from './collection.component';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatorComponent } from "../translator/translator.component";
 
 @NgModule({
-  declarations: [CollectionComponent],
-  imports: [CommonModule, RouterModule, MatToolbarModule, MatProgressBarModule, MatCardModule, MatIconModule],
+  declarations: [],
+  imports:[CollectionComponent],
   exports: [CollectionComponent]
 })
 export class CollectionModule {}

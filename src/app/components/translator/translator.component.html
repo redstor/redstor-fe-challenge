@@ -1,0 +1,8 @@
+<div class="translator-section">
+    <mat-label>Language</mat-label>
+<mat-select [(ngModel)]="selectedLang" (selectionChange)="setLang($event.value)" name="lang">
+  <mat-option *ngFor="let language of languages" [value]="language.value">
+    {{ language.viewValue }}
+  </mat-option>
+</mat-select>
+</div>

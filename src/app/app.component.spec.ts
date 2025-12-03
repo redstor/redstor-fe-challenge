@@ -16,10 +16,16 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', () => {
+  it(`should have as title 'Redstor FE Challenge'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
+    const app = fixture.componentInstance;
+    expect(app.title).toEqual('Redstor FE Challenge');
+  });
+
+  it('should render title in h1 tag', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges(); // important
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('redstor-fe-challenge app is running!');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Redstor FE Challenge');
   });
 });

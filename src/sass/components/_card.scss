@@ -74,3 +74,23 @@
     padding: 0 12px;
   }
 }
+
+.mdc-card__media{
+  max-width: 100%;
+}
+
+p.userStats{
+  display: flex;
+  align-items: center;
+}
+
+mat-card-content.card-content-custom{
+  padding: 0 10px!important;
+  height: 15%;
+  display: flex;
+  align-items: center;
+
+  & p{ display: flex;
+  align-items: center;
+gap:2px}
+}

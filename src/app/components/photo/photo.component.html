@@ -2,19 +2,19 @@
 <mat-toolbar>
   <span>Redstor FE Challenger</span>
 </mat-toolbar>
-
+<app-translator></app-translator>
 <!-- toDo Could you optimise this piece of code? -->
 <div class="breadcrumbs">
-  <a routerLink="/"><span>Collections</span></a>
+  <a routerLink="/"><span>{{'Collections' | translate}}</span></a>
   <span>></span>
-  <a (click)="handleGotoCollection()"><span>Collection</span></a>
+  <a (click)="handleGotoCollection()"><span>{{'Collection' | translate}}</span></a>
   <span>></span>
-  <a class="active"><span>Photo</span></a>
+  <a class="active"><span>{{'Photo' | translate}}</span></a>
 </div>
 
 <div class="layout-container">
   <!-- toDo Could you optimise this piece of code? -->
-  <mat-progress-bar *ngIf="isLoading$ | async"></mat-progress-bar>
+  <mat-progress-bar mode="indeterminate" *ngIf="isLoading$ | async"></mat-progress-bar>
 
   <div class="gallery" fxLayout.sm="column">
     <!-- toDO Could you improve the styling to be responsive? -->
@@ -34,14 +34,14 @@
         <div>
           <div>
             <!-- toDO Is there another way to do this operation? -->
-            <p>{{ photo.description?.charAt(0)?.toUpperCase() }}{{ photo.description?.slice(1) }}</p>
+            <p>{{ photo?.description | titlecase}}</p>
           </div>
           <div fxLayout="row" fxLayoutGap="12px" fxLayoutAlign="end">
-            <p fxLayoutAlign="center">
+            <p fxLayoutAlign="center" class="userStats">
               <mat-icon inline>favorite</mat-icon>
-              {{ photo.likes }} likes &nbsp;|&nbsp;&nbsp;
+              {{ photo.likes }} {{'likes' | translate}} &nbsp;|&nbsp;&nbsp;
               <mat-icon inline>visibility</mat-icon>
-              {{ photo.views }} views
+              {{ photo.views }} {{'views' | translate}}
             </p>
           </div>
         </div>
